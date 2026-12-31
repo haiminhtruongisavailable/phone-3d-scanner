@@ -1,0 +1,15 @@
+# Every command used for baseline v0 (laptop WSL unless noted)
+# Paths are relative to ROOT (default $HOME/3dgs); the repo lives at $ROOT/phone-3d-scanner.
+# Fetch stb_image.h (from https://github.com/nothings/stb) before building the Pi grabber:
+#   curl -L -o src/stb_image.h https://raw.githubusercontent.com/nothings/stb/master/stb_image.h
+# Pi build (run on <pi-host>, files copied to ~/bv0 with scp):
+#   g++ -O2 -std=c++17 -pthread -march=armv8-a -mfpu=neon-fp-armv8 -mfloat-abi=hard -Wno-psabi -o ~/bv0/pi_grab ~/bv0/pi_grab.cpp
+# Laptop receiver build:
+#   mkdir -p build && g++ -O2 -std=c++17 -o build/laptop_recv src/laptop_recv.cpp
+# Find the phone on the LAN (run on <pi-host>): SUBNET=<first three octets> bash ~/bv0/find_phone.sh
+# Phone to 720p: curl "http://<PHONE_IP>:8080/settings/video_size?set=1280x720"
+# Capture: PHONE_IP=<PHONE_IP> PI_IP=<PI_IP> PI_SSH=<pi-user>@<pi-host> bash src/capture.sh
+# Rebuild map from frames/: bash src/run_all.sh v0
+# Package metrics/versions: bash src/package_v0.sh
+# Viewer: timeout 3600 python simple_viewer.py --ckpt $ROOT/bv0_results/v0/ckpts/ckpt_4999_rank0.pt --port 8082   (in $ROOT/gsplat/examples, conda env gs)
+# Offline test harness: python3 src/fake_ipwebcam.py <jpeg_dir> 18080 15  (fake IP Webcam /video)

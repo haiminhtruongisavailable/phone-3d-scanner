@@ -1,0 +1,35 @@
+# baseline v0 (library-only), captured 2026-12-31 23:37 UTC+7
+capture:
+  phone: Samsung (Android) running IP Webcam, stream http://<PHONE_IP>:8080/video (MJPEG)
+  phone_resolution: 1280x720   # set via /settings/video_size?set=1280x720
+  network: the same Wi-Fi network (phone, Pi <PI_IP> and laptop all on it)
+  pi_decoder: stb_image.h (OpenCV not installed on the Pi)
+  keyframe:
+    sharpness: variance of 4-neighbour Laplacian on 320x240 box-averaged grayscale
+    sharp_min: -0.7            # adaptive: keep if lapvar >= 0.7 x median lapvar of last 30 processed frames
+    diff: mean absolute difference vs last keyframe at 320x240
+    diff_min: 4.0
+    max_keyframes_per_s: 3
+    max_keyframes: 90
+    max_seconds: 150
+  frames_captured: 90
+mapping:
+  image_size: 960x540          # Lanczos downscale from 1280x720, JPEG q95
+  colmap:
+    version: 4.2.1 (CUDA)
+    feature_extractor: {ImageReader.single_camera: 1, ImageReader.camera_model: SIMPLE_RADIAL}
+    matcher: sequential_matcher
+    SequentialMatching.overlap: 10
+    mapper: defaults; largest model used
+gsplat:
+  version: 1.5.3
+  script: examples/simple_trainer.py mcmc
+  steps: 5000
+  strategy.cap_max: 1000000
+  opacity_reg: 0.01
+  scale_reg: 0.01
+  random_bkgd: true
+  app_opt: false
+  data_factor: 1
+  seed: 42                     # simple_trainer set_random_seed(42 + local_rank)
+  val_split: test_every 8 (every 8th of the registered images, sorted by name)

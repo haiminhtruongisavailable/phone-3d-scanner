@@ -1,0 +1,12 @@
+== Pi (<pi-host>)
+PRETTY_NAME="Raspbian GNU/Linux 13 (trixie)"
+Linux 6.18.65+rpt-rpi-v7 armv7l
+g++ (Raspbian 14.2.0-19+rpi1) 14.2.0
+OpenCV: not installed (pkg-config opencv4 not found); JPEG decode via stb_image.h
+stb_image.h sha256: dfc2aadda6295f67f677587773f25e5bf8c8ad427ed0db7c518525c91e72e020
+== Laptop
+COLMAP 4.2.1 (Commit Unknown on Unknown with CUDA, std hash maps)
+torch 2.4.0+cu124 cuda 12.4 gsplat 1.5.3
+NVIDIA GeForce RTX 4060 Laptop GPU, 616.87, 8188 MiB
+WSL: Linux 6.6.114.1-microsoft-standard-WSL2
+gsplat repo: v1.5.3 (examples/datasets/colmap.py has the optional GS_VAL_NAMES split patch; unused here)

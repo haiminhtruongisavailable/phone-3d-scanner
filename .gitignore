@@ -1,0 +1,15 @@
+frames/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.pt
+*.ply
+*.bin
+*.db
+logs/
+colmap/
+bv0_work/
+bv0_results/
+build/
+src/stb_image.h

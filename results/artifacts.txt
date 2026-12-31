@@ -1,0 +1,3 @@
+Not in git (see .gitignore). size_bytes sha256 path
+4888152 905407a13d093a9073aed4c697e41a2299a72f9504df6bcb268e13426e1d6c47 bv0_results/v0/ckpts/ckpt_4999_rank0.pt
+4887148 8e0f48393f4326c3eef6ec6dda34dd06763c7a619652dc0799e5dcc07cdf830f bv0_results/v0/ply/point_cloud_4999.ply
