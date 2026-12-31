@@ -1,9 +1,10 @@
-# baseline v0 (library-only), captured 2026-12-31 23:37 UTC+7
+# baseline v0 (library-only), walked capture 2026-12-31 23:45:57 UTC+7
 capture:
   phone: Samsung (Android) running IP Webcam, stream http://<PHONE_IP>:8080/video (MJPEG)
   phone_resolution: 1280x720   # set via /settings/video_size?set=1280x720
   network: the same Wi-Fi network (phone, Pi <PI_IP> and laptop all on it)
   pi_decoder: stb_image.h (OpenCV not installed on the Pi)
+  motion: Hai walked slowly round the room
   keyframe:
     sharpness: variance of 4-neighbour Laplacian on 320x240 box-averaged grayscale
     sharp_min: -0.7            # adaptive: keep if lapvar >= 0.7 x median lapvar of last 30 processed frames
@@ -13,6 +14,7 @@ capture:
     max_keyframes: 90
     max_seconds: 150
   frames_captured: 90
+  capture_seconds: 34.7
 mapping:
   image_size: 960x540          # Lanczos downscale from 1280x720, JPEG q95
   colmap:
@@ -21,6 +23,7 @@ mapping:
     matcher: sequential_matcher
     SequentialMatching.overlap: 10
     mapper: defaults; largest model used
+    frozen_model: colmap/sparse0   # walk1 sparse/0; default run_all.sh reuses it, --full re-runs COLMAP
 gsplat:
   version: 1.5.3
   script: examples/simple_trainer.py mcmc
