@@ -65,11 +65,17 @@ The frozen COLMAP model is not in this repository (it contains room geometry). W
 | capture | 90 keyframes in 34.7 s, 1.39 Mbps |
 | Pi decode p50 | 33.5 ms |
 | Pi peak temperature | 49.4 °C |
-| camera-to-view latency | not measured yet |
+| camera-to-view latency | measured 2027-01-01: 211–220 ms p50 at 720p, 178.7 ms p50 at 960x540 ([results](docs/results/latency_2027-01-01.md)) |
 
 The static capture (tag `v0-static`) is reference only: 82/90 registered, PSNR 22.034 dB.
 
 Tags: v0-static and v0-baseline are branches here (the connector can't create tags). They map to local tags de13a4c/87cec63 and original private commits ba96209/4945e94.
+
+## Latency results & Phone→Pi handoff
+
+- **Verified latency sweeps (2027-01-01):** [docs/results/latency_2027-01-01.md](docs/results/latency_2027-01-01.md) — JPEG quality sweep (`q30–q80`), 540p & locked-exposure sweep, method, and stage breakdown (`phone → Pi` is ~145 ms, ~70% of total latency).
+- **Phone→Pi handoff brief (PDF):** [docs/handoff/phone_to_pi_handoff.pdf](docs/handoff/phone_to_pi_handoff.pdf) — step-by-step plan, candidate experiments, and definition of done for cutting the ~145 ms phone→Pi segment.
+- **Development workspace:** branch `phone-to-pi` (`docs/phone_to_pi/README.md`).
 
 ## Measurement protocol
 
